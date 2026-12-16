@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Apple Watch 選單模擬器</title>
+<title>Apple Watch 找 App 挑戰（新分類）</title>
 <meta name="claude:search" content="Apple Watch 螢幕模擬網頁：仿 watchOS 六邊形蜂窩主畫面（魚眼縮放、慣性滑動、數位錶冠縮放）與條列式 App 選單，使用 50 個內建 App 圖示。含找 App 任務計時、誤觸次數紀錄與 CSV，供 HCI 使用者研究原型使用。">
 <style>
 :root{--bg:#f2f2f5;--fg:#1d1d1f;--card:#fff;--line:#d8d8de;--ac:#0a84ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -138,14 +138,15 @@ let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^se
 const order=apps.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
 cells.forEach((c,k)=>{const a=apps[order[k]];a.x=c[0];a.y=c[1]});
 const GAP=80,CATS=[
-["健康監測","心率|心電圖|血氧濃度|生命徵象|睡眠|用藥|經期追蹤|正念|噪音"],
-["運動與戶外","活動記錄|體能訓練|準備指數|水深|潮汐"],
-["通訊與社交","電話|訊息|郵件|聯絡人|Memoji|翻譯"],
-["影音娛樂","音樂|音樂辨識|播放中|Podcast|有聲書|News|照片"],
-["時間管理","鬧鐘|世界時鐘|計時器|碼錶|行事曆|提醒事項"],
-["效率工具","備忘錄|語音備忘錄|計算機|捷徑|提示"],
-["導航與環境","地圖|指南針|尋找|天氣|警笛"],
-["系統與遙控","App Store|設定|錢包|股市|家庭|遙控器|相機遙控器"]];
+ ["健康監測","心率|心電圖|血氧濃度|生命徵象|睡眠|用藥|經期追蹤|正念|噪音"],
+ ["運動與戶外","活動記錄|體能訓練|準備指數|水深|潮汐"],
+ ["通訊與社交","電話|訊息|郵件|聯絡人|Memoji"],
+ ["影音娛樂","音樂|音樂辨識|播放中|Podcast|照片"],
+ ["時間管理","鬧鐘|世界時鐘|計時器|碼錶"],
+ ["工具程式","地圖|指南針|尋找|警笛|App Store|設定|錢包|家庭|遙控器|相機遙控器|計算機"],
+ ["生產力工具","行事曆|提醒事項|備忘錄|語音備忘錄|捷徑|提示"],
+ ["資訊與閱讀","天氣|翻譯|News|股市|有聲書"]
+];
 // 分類版佈局：每個分類從新的一列開始，列容量 3/4 交錯（依分類大小選起始列以減少空位），末列置中，分類間加大間距並畫細灰線
 const lines=[],labY=[];
 {let ry=0,seen=0;CATS.forEach((c,ci)=>{
