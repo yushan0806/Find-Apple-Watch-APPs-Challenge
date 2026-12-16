@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Apple Watch 選單模擬器 </title>
+<title>Apple Watch 找 App 挑戰（新分類）</title>
 <meta name="claude:search" content="Apple Watch 螢幕模擬網頁：仿 watchOS 六邊形蜂窩主畫面（魚眼縮放、慣性滑動、數位錶冠縮放）與條列式 App 選單，使用 50 個內建 App 圖示。含找 App 任務計時、誤觸次數紀錄與 CSV，供 HCI 使用者研究原型使用。">
 <style>
 :root{--bg:#f2f2f5;--fg:#1d1d1f;--card:#fff;--line:#d8d8de;--ac:#0a84ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -86,19 +86,19 @@ body{background:#e9e9ee}
 <body>
 <div class="phone">
  <section id="s-intro" class="scr">
-  <div class="hd"><div class="emo">⌚</div><h1>Apple Watch 選單模擬器</h1></div>
+  <div class="hd"><div class="emo">⌚</div><h1>Apple Watch 找 App 挑戰</h1><p class="sub">看你能多快在手錶上找到指定的 App</p></div>
   <div class="card rules"><h2>遊戲規則</h2>
    <ol>
     <li>請在<b>最短的時間</b>內完成 <b>10 題</b>。</li>
     <li>每一題，手錶下方會告訴你要找哪一個 App。</li>
-    <li>用手指在手錶畫面上滑動，找到後<b>點一下</b>它。</li>
+    <li>用手指在手錶畫面上滑動，找到後<b>點一下</b>它。電腦可用滑鼠拖曳或滾輪。</li>
     <li>點對會顯示<span class="tag ok">綠色</span>的「已開啟…」並自動換下一題；點錯會顯示<span class="tag bad">紅色</span>，請繼續找。</li>
-    <li>計時只算你找 App 的時間。錯誤點擊也會被記錄，所以最好又快又準，不要亂點。</li>
+    <li>計時只算你找 App 的時間。錯誤點擊也會被記錄，所以又快又準最好，不要亂點。</li>
    </ol></div>
-  <div class="card"><label for="pid">受試者編號</label><input id="pid" type="text" inputmode="text" autocomplete="off" ></div>
+  <div class="card"><label for="pid">受試者編號</label><input id="pid" type="text" inputmode="text" autocomplete="off" placeholder="例如：P01"></div>
   <div class="card"><label>選擇模式</label>
-   <div class="modes" id="modes"><button data-m="grid">A.蜂窩式</button><button data-m="cat">B.蜂窩式(有分類)</button><button data-m="list">C.條列式</button><button data-m="catlist">D.條列式(有分類)</button></div></div>
-  <div class="card"><label class="chk" for="prac"><input type="checkbox" id="prac"><span>練習模式<small>倒數 1 分鐘，不限題數，時間到結束</small></span></label></div>
+   <div class="modes" id="modes"><button data-m="grid">蜂窩式</button><button data-m="cat">蜂窩式(有分類)</button><button data-m="list">條列式</button><button data-m="catlist">條列式(有分類)</button></div></div>
+  <div class="card"><label class="chk" for="prac"><input type="checkbox" id="prac"><span>練習模式<small>倒數 20 秒，不限題數，時間到結束</small></span></label></div>
   <button id="go" class="go" disabled>開始</button>
  </section>
  <section id="s-game" class="scr" style="display:none">
@@ -210,7 +210,7 @@ function openCenter(){cool=Date.now()+600;let b=0,m=1e9;apps.forEach((a,i)=>{con
 function zoomBy(k){if(isL()){pushL(k<1?60:-60);lkick();return}zt=Math.max(ZMIN,Math.min(ZMAX,zt*k));kick()}
 // ===== 遊戲流程 =====
 const NQ=10,MODES={grid:'蜂窩式',cat:'蜂窩式(有分類)',list:'條列式',catlist:'條列式(有分類)'};
-let G=null,pid='',chosen=null,locked=false,SC=1;const PT=60000;
+let G=null,pid='',chosen=null,locked=false,SC=1;const PT=20000;
 const hs=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 function toast(t,ok){const e=$('toast');e.textContent=t;e.className='toast on '+(ok===true?'ok':ok===false?'bad':'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ok===true?700:1100)}
 function show(id){['intro','game','end'].forEach(s=>$('s-'+s).style.display=s===id?'flex':'none');if(id==='game')fitStage()}
